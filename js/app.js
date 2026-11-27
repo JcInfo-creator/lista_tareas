@@ -1,3 +1,6 @@
-import { db } from './services/01-config.js';
+//import { db } from './services/01-config.js';
 
-console.log("Conexión:", db);
+import { listarTareas } from './services/02-tareas.js';
+
+const tareas = await listarTareas();
+console.log("Tareas:", tareas);
