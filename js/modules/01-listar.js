@@ -9,7 +9,17 @@ export async function mostrarTareas()  {
 
     tareas.forEach((tarea) => {
         const li = document.createElement("li");
-        li.textContent = tarea.titulo;
+
+        //agregar boton de eliminar
+        const span = document.createElement("span");
+        span.textContent = tarea.titulo;
+
+        const btnEliminar = document.createElement("button");
+        btnEliminar.textContent = "Eliminar";
+        btnEliminar.dataset.id = tarea.id;
+        btnEliminar.dataset.action = "eliminar";
+
+        li.append(span, " ", btnEliminar);
         contenedor.appendChild(li);
     });
 }
