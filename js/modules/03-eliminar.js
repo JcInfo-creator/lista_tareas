@@ -1,4 +1,4 @@
-import { eliminarTarea } from "..services/02-tareas.js";
+import { eliminarTarea } from "../services/02-tareas.js";
 import { mostrarTareas } from "./01-listar.js";
 
 const contenedor = document.getElementById("lista-tareas");
