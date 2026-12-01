@@ -8,10 +8,12 @@ export async function mostrarTareas()  {
 
     contenedor.innerHTML = "";
 
+    const texto = estado.busqueda.trim().toLowerCase();
+
     const visibles = tareas.filter((tarea) => {
-        if (estado.filtro === "pendientes") return !tarea.completada;
-        if (estado.filtro === "completadas") return tarea.completada;
-        return true;
+        if (estado.filtro === "pendientes" && tarea.completada) return false;
+        if (estado.filtro === "completadas" && !tarea.completada) return false;
+        return tarea.titulo.toLowerCase().includes(texto);
     });
 
 
