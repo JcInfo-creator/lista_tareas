@@ -1,0 +1,16 @@
+#filtros {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+#filtros button {
+  background: white;
+  color: #2563eb;
+  border: 1px solid #2563eb;
+}
+
+#filtros button.activo {
+  background: #2563eb;
+  color: white;
+}

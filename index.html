@@ -5,16 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/toast.css">
+  <link rel="stylesheet" href="css/filtros.css">
   <title>Lista de tareas</title>
 </head>
 <body>
   <h1>Lista de tareas</h1>
 
+  <!-- formulario para agregar tareas -->
   <form id="form-tarea">
     <input type="text" id="input-titulo" placeholder="Nueva tarea" required>
     <button type="submit">Agregar</button>
   </form>
 
+  <!-- filtros -->
+  <div id="filtros">
+    <button data-filtro="todas">Todas</button>
+    <button data-filtro="completadas">Completadas</button>
+    <button data-filtro="pendientes">Pendientes</button>
+  </div>
+
+  <!-- lista de tareas -->
   <ul id="lista-tareas"></ul>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>

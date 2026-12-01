@@ -1,4 +1,5 @@
 import { listarTareas } from "../services/02-tareas.js";
+import { estado } from "../core/app-state.js";
 
 const contenedor = document.getElementById("lista-tareas");
 
@@ -7,7 +8,13 @@ export async function mostrarTareas()  {
 
     contenedor.innerHTML = "";
 
-    tareas.forEach((tarea) => {
+    const visibles = tareas.filter((tarea) => {
+        if (estado.filtro === "pendientes") return !tarea.completada;
+        if (estado.filtro === "completadas") return tarea.completada;
+    });
+
+
+    visibles.forEach((tarea) => {
         const li = document.createElement("li");
 
         const ckeck = document.createElement("input");
