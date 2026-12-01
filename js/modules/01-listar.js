@@ -11,6 +11,7 @@ export async function mostrarTareas()  {
     const visibles = tareas.filter((tarea) => {
         if (estado.filtro === "pendientes") return !tarea.completada;
         if (estado.filtro === "completadas") return tarea.completada;
+        return true;
     });
 
 
