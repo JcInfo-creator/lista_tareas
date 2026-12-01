@@ -1,73 +1,100 @@
-body{
-    font-family: system-ui, sans-serif;
-    max-width: 500px;
-    margin: 40px auto;
-    padding: 0 16px;
-    background: #f4f6f8;
-    color: #222;
+body {
+  font-family: system-ui, sans-serif;
+  max-width: 500px;
+  margin: 40px auto;
+  padding: 0 16px;
+  background: #f4f6f8;
+  color: #222;
 }
 
 h1 {
-    text-align: center;
+  text-align: center;
 }
 
 /**
  * Formulario
  */
- #form-tarea {
-    display: flex;
-    gap: 8px;     
-    margin-bottom: 20px;
- }
+#form-tarea {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
 
- #input-titulo {
-    flex: 1;
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
- }
+#input-titulo {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
 
- /**
+/**
  * Bloque 3: los botones:
  */
 
- button {
-    padding: 8px 12px;
-    border: none;
-    border-radius: 6px;
-    background: #2563eb; 
-    color: white;
-    cursor: pointer;
- }
+button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+}
 
- button:hover {
-    opacity: 0.85;
- }
+button:hover {
+  opacity: 0.85;
+}
 
- button[data-accion="eliminar"] {
-    background: #dc2626;
- }
+button[data-accion="eliminar"] {
+  background: #dc2626;
+}
 
- /**
+/**
  * Bloque 4: Lista de tareas
  */
 #lista-tareas {
-    list-style: none;
-    padding: 0;
-    margin: 0;
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
 
 #lista-tareas li {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background: white;
-    padding: 10px 12px;
-    margin-bottom: 8px;
-    border-radius: 8px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: white;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
 #lista-tareas span {
-    flex: 1;
+  flex: 1;
+}
+
+/**
+ * Bloque 5: toast
+ */
+#toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.toast {
+  padding: 10px 16px;
+  border-radius: 6px;
+  color: white;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.tost-ok {
+  background: #16a34a;
+}
+
+.toast-error {
+  background: #dc2626;
 }

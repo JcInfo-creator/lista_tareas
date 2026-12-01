@@ -1,5 +1,6 @@
 import { editarTarea } from "../services/02-tareas.js";
 import { mostrarTareas } from "./01-listar.js";
+import { mostrarToast } from "../services/03-toast.js";
 
 const contenedor = document.getElementById("lista-tareas");
 
@@ -15,6 +16,7 @@ export function iniciarEditar() {
             if (accion === "completar") {
                 await editarTarea(id, { completada: elemento.checked });
                 await mostrarTareas();
+                mostrarToast("Tarea actualizada correctamente", "success");
             }
 
             if (accion === "editar") {
@@ -23,9 +25,11 @@ export function iniciarEditar() {
 
                 await editarTarea(id, { titulo: nuevoTitulo.trim() });
                 await mostrarTareas();
+                mostrarToast("Tarea actualizada correctamente", "success");
             }
         }catch(error){
             console.error("Error al editar la tarea:", error);
+            mostrarToast("Error al editar la tarea", "error");
         }
     })
 }
