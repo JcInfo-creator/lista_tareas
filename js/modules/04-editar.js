@@ -16,7 +16,7 @@ export function iniciarEditar() {
             if (accion === "completar") {
                 await editarTarea(id, { completada: elemento.checked });
                 await mostrarTareas();
-                mostrarToast("Tarea actualizada correctamente");
+                mostrarToast("Tarea marcada como completada");
             }
 
             if (accion === "editar") {
