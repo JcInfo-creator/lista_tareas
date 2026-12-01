@@ -14,7 +14,7 @@ export async function mostrarTareas()  {
         ckeck.type = "checkbox";
         ckeck.checked = tarea.completada;
         ckeck.dataset.id = tarea.id;
-        ckeck.dataset.action = "completar";
+        ckeck.dataset.accion = "completar";
 
         //agregar boton de eliminar
         const span = document.createElement("span");
@@ -24,13 +24,13 @@ export async function mostrarTareas()  {
         const btnEditar = document.createElement("button");
         btnEditar.textContent = "Editar";
         btnEditar.dataset.id = tarea.id;
-        btnEditar.dataset.action = "editar";
+        btnEditar.dataset.accion = "editar";
         btnEditar.dataset.titulo = tarea.titulo;
 
         const btnEliminar = document.createElement("button");
         btnEliminar.textContent = "Eliminar";
         btnEliminar.dataset.id = tarea.id;
-        btnEliminar.dataset.action = "eliminar";
+        btnEliminar.dataset.accion = "eliminar";
 
         li.append(ckeck, " ", span, " ", btnEditar, " ", btnEliminar);
         contenedor.appendChild(li);

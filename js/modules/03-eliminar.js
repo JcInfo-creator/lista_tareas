@@ -7,7 +7,7 @@ export function iniciarEliminar() {
     contenedor.addEventListener("click", async (e) => {
         const boton = e.target.closest("button");
 
-        if (!boton || boton.dataset.action !== "eliminar") return;
+        if (!boton || boton.dataset.accion !== "eliminar") return;
 
         const id = Number(boton.dataset.id);
 
