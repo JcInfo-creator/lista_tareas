@@ -14,9 +14,14 @@ export function iniciarEditar() {
 
         try{
             if (accion === "completar") {
-                await editarTarea(id, { completada: elemento.checked });
+                const completada = elemento.checked;
+                await editarTarea(id, { completada });
                 await mostrarTareas();
-                mostrarToast("Tarea marcada como completada");
+                mostrarToast(
+                    completada
+                    ? "Tarea marcada como completada"
+                    : "Tarea marcada como pendiente"
+                );
             }
 
             if (accion === "editar") {
