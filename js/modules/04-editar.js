@@ -16,7 +16,7 @@ export function iniciarEditar() {
             if (accion === "completar") {
                 await editarTarea(id, { completada: elemento.checked });
                 await mostrarTareas();
-                mostrarToast("Tarea actualizada correctamente", "success");
+                mostrarToast("Tarea actualizada correctamente");
             }
 
             if (accion === "editar") {
@@ -25,11 +25,11 @@ export function iniciarEditar() {
 
                 await editarTarea(id, { titulo: nuevoTitulo.trim() });
                 await mostrarTareas();
-                mostrarToast("Tarea actualizada correctamente", "success");
+                mostrarToast("Tarea actualizada correctamente");
             }
         }catch(error){
             console.error("Error al editar la tarea:", error);
-            mostrarToast("Error al editar la tarea", "error");
+            mostrarToast("Error al editar la tarea");
         }
     })
 }

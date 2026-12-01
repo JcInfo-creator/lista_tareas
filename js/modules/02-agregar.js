@@ -16,10 +16,10 @@ export function iniciarAgregar() {
       await agregarTarea(titulo);
       input.value = "";
       await mostrarTareas();
-      mostrarToast("Tarea agregada correctamente", "success");
+      mostrarToast("Tarea agregada correctamente");
     } catch (error) {
       console.error("Error al agregar la tarea:", error);
-      mostrarToast("Error al agregar la tarea", "error");
+      mostrarToast("Error al agregar la tarea");
     }
   });
 }

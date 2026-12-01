@@ -15,10 +15,10 @@ export function iniciarEliminar() {
         try {
             await eliminarTarea(id);
             await mostrarTareas();
-            mostrarToast("Tarea eliminada correctamente", "success");
+            mostrarToast("Tarea eliminada correctamente");
         } catch (error) {
             console.error("Error al eliminar la tarea:", error);
-            mostrarToast("Error al eliminar la tarea", "error");
+            mostrarToast("Error al eliminar la tarea");
         }
     });
 }
