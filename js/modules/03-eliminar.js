@@ -12,13 +12,16 @@ export function iniciarEliminar() {
 
         const id = Number(boton.dataset.id);
 
+        const confirmar = confirm(`¿Estás seguro de que deseas eliminar la tarea: "${boton.dataset.titulo}"?`);
+        if (!confirmar) return;
+
         try {
             await eliminarTarea(id);
             await mostrarTareas();
             mostrarToast("Tarea eliminada correctamente");
         } catch (error) {
             console.error("Error al eliminar la tarea:", error);
-            mostrarToast("Error al eliminar la tarea");
+            mostrarToast("Error al eliminar la tarea", "error");
         }
     });
 }

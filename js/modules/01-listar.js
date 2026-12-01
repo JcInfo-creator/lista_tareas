@@ -16,7 +16,6 @@ export async function mostrarTareas()  {
         ckeck.dataset.id = tarea.id;
         ckeck.dataset.accion = "completar";
 
-        //agregar boton de eliminar
         const span = document.createElement("span");
         span.textContent = tarea.titulo;
         if (tarea.completada) span.style.textDecoration = "line-through";
@@ -31,6 +30,7 @@ export async function mostrarTareas()  {
         btnEliminar.textContent = "Eliminar";
         btnEliminar.dataset.id = tarea.id;
         btnEliminar.dataset.accion = "eliminar";
+        btnEliminar.dataset.titulo = tarea.titulo;
 
         li.append(ckeck, " ", span, " ", btnEditar, " ", btnEliminar);
         contenedor.appendChild(li);

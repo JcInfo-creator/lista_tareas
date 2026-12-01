@@ -29,7 +29,7 @@ export function iniciarEditar() {
             }
         }catch(error){
             console.error("Error al editar la tarea:", error);
-            mostrarToast("Error al editar la tarea");
+            mostrarToast("Error al editar la tarea", "error");
         }
     })
 }

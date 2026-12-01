@@ -19,7 +19,7 @@ export function iniciarAgregar() {
       mostrarToast("Tarea agregada correctamente");
     } catch (error) {
       console.error("Error al agregar la tarea:", error);
-      mostrarToast("Error al agregar la tarea");
+      mostrarToast("Error al agregar la tarea", "error");
     }
   });
 }
