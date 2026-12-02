@@ -23,11 +23,11 @@ export async function mostrarTareas()  {
 
 
         //crear checkbox para marcar como completada
-        const ckeck = document.createElement("input");
-        ckeck.type = "checkbox";
-        ckeck.checked = tarea.completada;
-        ckeck.dataset.id = tarea.id;
-        ckeck.dataset.accion = "completar";
+        const check = document.createElement("input");
+        check.type = "checkbox";
+        check.checked = tarea.completada;
+        check.dataset.id = tarea.id;
+        check.dataset.accion = "completar";
 
         //si la tarea esta en modo de edicion, mostrar input y botones de guardar y cancelar
         if (estado.editandoId === tarea.id) {
@@ -73,7 +73,7 @@ export async function mostrarTareas()  {
         btnEliminar.dataset.titulo = tarea.titulo;
 
         //agregar elementos al li y luego al contenedor
-        li.append(ckeck, " ", span, " ", btnEditar, " ", btnEliminar);
+        li.append(check, " ", span, " ", btnEditar, " ", btnEliminar);
         contenedor.appendChild(li);
     });
 }
