@@ -34,7 +34,7 @@ export function iniciarEditar() {
                 await mostrarTareas();
             }
             if (accion === "guardar") {
-                const campo = document.closest("li").querySelector(".input-editar");
+                const campo = elemento.closest("li").querySelector(".input-editar");
                 const nuevoTitulo = campo.value.trim();
                 if (!nuevoTitulo) return;
 
