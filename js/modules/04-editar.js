@@ -1,6 +1,7 @@
 import { editarTarea } from "../services/02-tareas.js";
 import { mostrarTareas } from "./01-listar.js";
 import { mostrarToast } from "../services/03-toast.js";
+import { estado } from "../core/app-state.js";
 
 const contenedor = document.getElementById("lista-tareas");
 
@@ -25,16 +26,34 @@ export function iniciarEditar() {
             }
 
             if (accion === "editar") {
-                const nuevoTitulo = prompt("Editar Tarea:", elemento.dataset.titulo);
-                if (nuevoTitulo === null || !nuevoTitulo.trim()) return;
-
-                await editarTarea(id, { titulo: nuevoTitulo.trim() });
+                estado.editandoId = id;
                 await mostrarTareas();
-                mostrarToast("Tarea actualizada correctamente");
+            }
+            if (accion === "cancelar") {
+                estado.editandoId = null;
+                await mostrarTareas();
+            }
+            if (accion === "guardar") {
+                const campo = document.closest("li").querySelector(".input-editar");
+                const nuevoTitulo = campo.value.trim();
+                if (!nuevoTitulo) return;
+
+                await editarTarea(id, { titulo: nuevoTitulo });
+                estado.editandoId = null;
+                await mostrarTareas();
+                mostrarToast("Titulo actualizado correctamente");
             }
         }catch(error){
             console.error("Error al editar la tarea:", error);
             mostrarToast("Error al editar la tarea", "error");
         }
-    })
+    });
+
+    contenedor.addEventListener("keydown", (e) => {
+        if (!e.target.classList.contains("input-editar")) return;
+
+        const li = e.target.closest("li");
+        if (e.key === "Enter") li.querySelector("[data-accion='guardar']").click();
+        if (e.key === "Escape") li.querySelector("[data-accion='cancelar']").click();
+    });
 }

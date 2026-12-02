@@ -73,3 +73,16 @@ button[data-accion="eliminar"] {
 }
 
 
+/**
+ * Bloque 5: Input de edición
+ */
+.input-editar {
+  flex: 1;
+  padding: 6px 8px;
+  border: 1px solid #2563eb;
+  border-radius: 6px;
+}
+
+button[data-accion="cancelar"] {
+  background: #6b7280;
+}
