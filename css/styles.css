@@ -86,3 +86,34 @@ button[data-accion="eliminar"] {
 button[data-accion="cancelar"] {
   background: #6b7280;
 }
+
+/**
+ * Bloque 6: Filtros
+ */
+[hidden] {
+  display: none !important;
+}
+
+#form-auth {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#form-auth input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+#btn-registro {
+  background: #6b7280;
+}
+
+#barra-usuario {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+}

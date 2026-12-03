@@ -1,37 +1,67 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/toast.css">
-  <link rel="stylesheet" href="css/filtros.css">
-  <link rel="stylesheet" href="css/buscar.css">
-  <title>Lista de tareas</title>
-</head>
-<body>
-  <h1>Lista de tareas</h1>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/toast.css" />
+    <link rel="stylesheet" href="css/filtros.css" />
+    <link rel="stylesheet" href="css/buscar.css" />
+    <title>Lista de tareas</title>
+  </head>
+  <body>
+    <section id="vista-auth" hidden>
+      <h1>Lista de tareas</h1>
+      <h2>Iniciar sesión</h2>
 
-  <!-- formulario para agregar tareas -->
-  <form id="form-tarea">
-    <input type="text" id="input-titulo" placeholder="Nueva tarea" required>
-    <button type="submit">Agregar</button>
-  </form>
+      <form id="form-auth">
+        <input type="email" id="auth-email" placeholder="Correo" required />
+        <input
+          type="password"
+          id="auth-password"
+          placeholder="Contraseña"
+          required
+          minlength="6"
+        />
+        <button type="submit">Entrar</button>
+        <button type="button" id="btn-registro">Crear cuenta</button>
+      </form>
+    </section>
 
-  <!-- input para buscar tareas -->
-  <input type="search" id="input-buscar" placeholder="Buscar tarea...">
+    <div id="vista-app">
+      <div id="barra-usuario">
+        <span id="usuario-email"></span>
+        <button id="btn-salir">Cerrar sesión</button>
+      </div>
 
-  <!-- filtros -->
-  <div id="filtros">
-    <button data-filtro="todas" class="activo">Todas</button>
-    <button data-filtro="completadas">Completadas</button>
-    <button data-filtro="pendientes">Pendientes</button>
-  </div>
+      <h1>Lista de tareas</h1>
 
-  <!-- lista de tareas -->
-  <ul id="lista-tareas"></ul>
+      <!-- formulario para agregar tareas -->
+      <form id="form-tarea">
+        <input
+          type="text"
+          id="input-titulo"
+          placeholder="Nueva tarea"
+          required
+        />
+        <button type="submit">Agregar</button>
+      </form>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-  <script type="module" src="js/app.js"></script>
-</body>
+      <!-- input para buscar tareas -->
+      <input type="search" id="input-buscar" placeholder="Buscar tarea..." />
+
+      <!-- filtros -->
+      <div id="filtros">
+        <button data-filtro="todas" class="activo">Todas</button>
+        <button data-filtro="completadas">Completadas</button>
+        <button data-filtro="pendientes">Pendientes</button>
+      </div>
+
+      <!-- lista de tareas -->
+      <ul id="lista-tareas"></ul>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+    <script type="module" src="js/app.js"></script>
+  </body>
 </html>
